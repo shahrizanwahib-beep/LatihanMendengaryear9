@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listening Skills Slideshow v9 (GitHub)</title>
+  
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1000px;
+            height: 85%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow-y: auto;
+            /* Added for smooth scrolling on smaller content */
+            padding-bottom: 80px; /* Space for nav buttons */
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Slide Headers */
+        .slide-header {
+            border-bottom: 3px solid #e8f4f8;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .slide-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .slide-subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+
+        /* Bilingual Text */
+        .bilingual-text {
+            margin: 20px 0;
+        }
+
+        .text-bm {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .text-en {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .objectives-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            list-style-position: inside;
+        }
+
+        .objectives-list li {
+            margin: 12px 0;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            font-size: 1.1rem;
+        }
+
+        /* Vocabulary Section */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #9b59b6;
+            transition: transform 0.3s ease;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .vocab-word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .vocab-meaning {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+        }
+
+        /* Activity Sections */
+        .activity-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .activity-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .activity-instruction {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .audio-player {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .play-button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        /* Question Sections */
+        .question-list {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .question-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #f39c12;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            position: relative; /* Untuk maklum balas */
+        }
+        
+        /* Specific styling for Slide 5 questions */
+        .question-list .question-item.mcq-option {
+             padding: 10px;
+             margin: 8px 0;
+             background: #fdfdfd;
+             border: none;
+             box-shadow: none;
+        }
+        
+        .question-list .mcq-option label {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .question-list .fill-in-blank {
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: 500;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .question-list .fill-in-blank input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #3498db;
+            padding: 4px 8px;
+            font-size: 1rem;
+            margin-left: 5px;
+            width: 150px;
+            transition: border-color 0.3s ease;
+        }
+        
+        /* GAYA BAHARU: Maklum Balas Semakan */
+        .question-list .fill-in-blank input.correct {
+            border-bottom-color: #27ae60;
+            background: #f4fffA;
+        }
+        .question-list .fill-in-blank input.incorrect {
+            border-bottom-color: #e74c3c;
+            background: #fff4f4;
+        }
+        .feedback-icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        .feedback-icon.correct { color: #27ae60; }
+        .feedback-icon.incorrect { color: #e74c3c; }
+
+        .question-item .feedback-icon-radio {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+
+        .question-number {
+            background: #f39c12;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        /* Reflection Section */
+        .reflection-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .values-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .value-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(41, 128, 185, 0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-counter {
+            background: #34495e;
+            color: white;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px 20px 0 0; /* Only top corners */
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px 20px 0 0;
+            transition: width 0.5s ease;
+        }
+
+        /* Teacher Notes */
+        .teacher-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #856404;
+            text-align: left;
+        }
+
+        .teacher-note::before {
+            content: "👩‍🏫 Nota Guru / Teacher Note: ";
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide {
+                width: 95%;
+                height: 90%;
+                padding: 20px;
+                padding-bottom: 80px; /* Ensure space for nav on mobile */
+            }
+
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .question-list-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+
+        .values-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Audio Visualization */
+        .audio-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin: 10px 0;
+            height: 35px; /* Set fixed height */
+        }
+
+        .wave-bar {
+            width: 4px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 35px; }
+        }
+
+        /* TTS Controls (Main Play Buttons) */
+        .tts-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .tts-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .tts-btn:hover {
+            background: linear-gradient(45deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(192, 57, 43, 0.4);
+        }
+
+        .tts-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .tts-btn.speaking {
+            background: linear-gradient(45deg, #27ae60, #229954);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        /* GAYA BAHARU: Butang Semak & Skor */
+        .check-btn {
+             background: linear-gradient(45deg, #27ae60, #229954);
+             box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+             color: white;
+        }
+        .check-btn:hover {
+             background: linear-gradient(45deg, #229954, #1e8449);
+             box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+        .check-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            color: #7f8c8d;
+        }
+        
+        .score-btn {
+             background: linear-gradient(45deg, #9b59b6, #8e44ad);
+             box-shadow: 0 4px 10px rgba(155, 89, 182, 0.3);
+             color: white;
+        }
+        .score-btn:hover {
+             background: linear-gradient(45deg, #8e44ad, #7d3c98);
+             box-shadow: 0 6px 12px rgba(155, 89, 182, 0.4);
+        }
+        
+        /* GAYA BAHARU: Kotak Skor */
+        #score-container {
+            display: none; /* Sembunyi dahulu */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        #score-container h3 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+        #score-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        #score-feedback {
+            font-size: 1.1rem;
+            color: #34495e;
+        }
+        
+        /* GAYA BAHARU: Ringkasan Jawapan */
+        #answer-summary-container {
+            display: none; /* Sembunyi dahulu */
+            text-align: left;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+        #answer-summary-container h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        #answer-summary-container h4 {
+            color: #3498db;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .summary-item {
+            font-size: 0.95rem;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fff;
+            border-left: 4px solid #e74c3c; /* Lalai: Salah */
+        }
+        .summary-item.correct {
+            border-left-color: #27ae60;
+        }
+        .summary-item .answer-given {
+            font-weight: 600;
+            color: #34495e;
+        }
+        .summary-item .answer-correct {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        
+        /* GAYA BAHARU: Kawalan Penghantaran */
+        #submission-controls {
+            display: none; /* Sembunyi dahulu */
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        #submission-controls p {
+            font-size: 1rem;
+            color: #856404;
+            margin-top: 0;
+        }
+        .submission-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .copy-btn {
+             background: linear-gradient(45deg, #e67e22, #d35400);
+             box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+             color: white;
+        }
+        .copy-btn:hover {
+             background: linear-gradient(45deg, #d35400, #b94900);
+             box-shadow: 0 6px 12px rgba(230, 126, 34, 0.4);
+        }
+        .gform-link {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        .gform-link:hover {
+            background: linear-gradient(45deg, #2980b9, #2471a3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+        #copy-feedback {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #27ae60;
+            display: none; /* Sembunyi dahulu */
+        }
+
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* TTS Status */
+        .tts-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tts-status.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .tts-status.speaking {
+            background: linear-gradient(45deg, #27ae60, #229954);
+        }
+
+        .tts-status.error {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+        
+        .tts-status.generating {
+             background: linear-gradient(45deg, #3498db, #2980b9);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- TTS Status Indicator -->
+    <div class="tts-status" id="tts-status">
+        <span id="tts-icon">🔊</span> <span id="tts-text">Speaking...</span>
+    </div>
+
+    <div class="slideshow-container">
+
+        <!-- Slide 1: Title & Objectives -->
+        <div class="slide active">
+            <!-- ... kandungan Slaid 1 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 10%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 1 / Slide 1
+                </div>
+                <h1 class="slide-title" id="main-title">Bertemu Orang daripada Pelbagai Latar Belakang</h1>
+                <p class="slide-subtitle" id="main-title-en">Meeting People from Diverse Backgrounds</p>
+            </div>
+            <div class="content-section">
+                <div class="bilingual-text">
+                    <div class="text-bm">
+                        Kelas 2: Kemahiran Mendengar
+                    </div>
+                    <div class="text-en">
+                        Class 2: Listening Skills
+                    </div>
+                </div>
+                <div class="bilingual-text">
+                    <div class="text-bm" id="subtitle">
+                        Tahun 9 / Year 9
+                    </div>
+                </div>
+            </div>
+            <div class="content-section">
+                <h3 style="color: #e74c3c; margin-bottom: 20px;">Objektif Pembelajaran / Learning Objectives</h3>
+                <ul class="objectives-list">
+                    <li>Memahami isi utama daripada wawancara ringkas / Understanding main content from brief interviews</li>
+                    <li>Mengenal pasti maklumat khusus dalam perbualan / Identifying specific information in conversations</li>
+                    <li>Menghargai kepelbagaian budaya / Appreciating cultural diversity</li>
+                </ul>
+                <div class="tts-controls">
+                    <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="1"> 🔊 Baca BM </button>
+                    <button class="tts-btn" data-speak="slide" data-lang="en" data-slide="1"> 🔊 Read EN </button>
+                    <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+             <!-- ... kandungan Slaid 2 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 20%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 2 / Slide 2
+                </div>
+                <h2 class="slide-title">Pengenalan / Introduction</h2>
+            </div>
+            <div class="teacher-note" id="teacher-note">
+                Guru terangkan konteks rakaman. "Hari ini kita akan mendengar dua rakan berbual tentang budaya mereka."
+            </div>
+            <div class="content-section">
+                <div class="bilingual-text">
+                    <div class="text-bm">
+                        Hari ini kita akan mendengar perbualan antara dua pelajar dari latar belakang budaya yang berbeza.
+                    </div>
+                    <div class="text-en">
+                        Today we will listen to a conversation between two students from different cultural backgrounds.
+                    </div>
+                </div>
+                <div style="margin: 30px 0;">
+                    <div style="font-size: 4rem; margin: 20px 0;">
+                        🎧👥
+                    </div>
+                    <div class="bilingual-text">
+                        <div class="text-bm">
+                            Mereka akan berkongsi tentang budaya, makanan, dan tradisi keluarga masing-masing.
+                        </div>
+                        <div class="text-en">
+                            They will share about their culture, food, and family traditions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    Persediaan / Preparation
+                </div>
+                <div class="activity-instruction">
+                    Sediakan buku nota dan pensil untuk mencatat maklumat penting. <br><em>Prepare your notebook and pencil to note important information.</em>
+                </div>
+            </div>
+            <div class="tts-controls">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="2"> 🔊 Baca Slaid </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 3: New Vocabulary -->
+        <div class="slide">
+             <!-- ... kandungan Slaid 3 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 30%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 3 / Slide 3
+                </div>
+                <h2 class="slide-title">Kosa Kata Baharu / New Vocabulary</h2>
+            </div>
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Budaya
+                    </div>
+                    <div class="vocab-meaning">
+                        Culture
+                    </div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Adat
+                    </div>
+                    <div class="vocab-meaning">
+                        Customs / Traditions
+                    </div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Makanan Tradisional
+                    </div>
+                    <div class="vocab-meaning">
+                        Traditional Food
+                    </div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Sambutan
+                    </div>
+                    <div class="vocab-meaning">
+                        Celebration
+                    </div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Keluarga
+                    </div>
+                    <div class="vocab-meaning">
+                        Family
+                    </div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">
+                        Warisan
+                    </div>
+                    <div class="vocab-meaning">
+                        Heritage
+                    </div>
+                </div>
+            </div>
+            <div class="teacher-note">
+                Ulang sebutan setiap perkataan bersama pelajar sebelum memulakan aktiviti mendengar.
+            </div>
+            <div class="tts-controls">
+                <button class="tts-btn" data-speak="vocab"> 🔊 Sebut Kosa Kata </button>
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="3"> 🔊 Baca Slaid </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Listening Activity 1 (DIKEMAS KINI) -->
+        <div class="slide">
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 40%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 4 / Slide 4
+                </div>
+                <h2 class="slide-title">Aktiviti Mendengar 1 / Listening Activity 1</h2>
+            </div>
+            <div class="activity-box">
+                <div class="activity-title">
+                    🎵 Perbualan 1: Ali & Mei Ling
+                </div>
+                <div class="activity-instruction">
+                    Dengar perbualan antara Ali dan Mei Ling. Kemudian, tandakan "Betul" atau "Salah" untuk 5 soalan di bawah. <br><em>Listen to the conversation. Then, mark "True" or "False" for the 5 questions below.</em>
+                </div>
+                <div class="audio-player">
+                    <div class="audio-wave" id="wave1" style="display: none;">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </div>
+                <div class="tts-controls">
+                    <button class="tts-btn" data-speak="conversation-ali-mei"> 🎭 Main Perbualan (Ali & Mei Ling) </button>
+                    <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="4"> 🔊 Baca Soalan </button>
+                    <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+                </div>
+            </div>
+            
+            <!-- Soalan Kuiz Baharu untuk Slaid 4 -->
+            <div class="question-list" style="margin-top: 20px; max-width: 800px;">
+                <h4 style="text-align: center; color: #34495e;">Kuiz: Perbualan 1 (Tandakan jawapan anda)</h4>
+                
+                <div class="question-item mcq-option" id="q4_1_item">
+                    <span class="question-number" style="background: #f39c12;">1</span> Ibu Mei Ling memasak rendang untuk sambutan Hari Raya. <span class="feedback-icon" id="feedback-q4_1"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q4_1" value="true"> Betul</label> <label><input type="radio" name="q4_1" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q4_2_item">
+                    <span class="question-number" style="background: #f39c12;">2</span> Ali akan menyambut perayaan Tahun Baru Cina tidak lama lagi. <span class="feedback-icon" id="feedback-q4_2"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q4_2" value="true"> Betul</label> <label><input type="radio" name="q4_2" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q4_3_item">
+                    <span class="question-number" style="background: #f39c12;">3</span> Nenek Ali yang membuat kuih bulan untuk Perayaan Kuih Bulan. <span class="feedback-icon" id="feedback-q4_3"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q4_3" value="true"> Betul</label> <label><input type="radio" name="q4_3" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q4_4_item">
+                    <span class="question-number" style="background: #f39c12;">4</span> Inti kuih bulan kegemaran Ali ialah pandan. <span class="feedback-icon" id="feedback-q4_4"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q4_4" value="true"> Betul</label> <label><input type="radio" name="q4_4" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q4_5_item">
+                    <span class="question-number" style="background: #f39c12;">5</span> Mei Ling menjemput Ali untuk datang beraya di rumahnya. <span class="feedback-icon" id="feedback-q4_5"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q4_5" value="true"> Betul</label> <label><input type="radio" name="q4_5" value="false"> Salah</label></div>
+                </div>
+
+                <button class="nav-btn check-btn" id="check-slide4-btn" style="margin: 20px auto; display: block;">✔️ Semak Jawapan Slaid 4</button>
+            </div>
+        </div>
+
+        <!-- Slide 5: Latihan Mendengar Intensif (DIKEMAS KINI) -->
+        <div class="slide">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 50%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 5 / Slide 5
+                </div>
+                <h2 class="slide-title">Latihan Mendengar Intensif / Intensive Listening Practice</h2>
+            </div>
+            <div class="activity-box">
+                 <!-- ... kandungan 'activity-box' tidak berubah ... -->
+                <div class="activity-title">
+                    🎧 Perbualan 2: Ravi & Siti
+                </div>
+                <div class="activity-instruction">
+                    Dengar perbualan antara Ravi dan Siti, kemudian jawab 10 soalan di bawah.
+                    <br><em>Listen to the conversation between Ravi and Siti, then answer the 10 questions below.</em>
+                </div>
+                <div class="audio-player">
+                    <div class="audio-wave" id="wave5" style="display: none;">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </div>
+                <div class="tts-controls">
+                    <button class="tts-btn" data-speak="conversation-ravi-siti"> 🎭 Main Perbualan (Ravi & Siti) </button>
+                    <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="5"> 🔊 Baca Soalan </button>
+                    <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+                </div>
+            </div>
+
+            <!-- Soalan Kuiz Baharu untuk Slaid 5 -->
+            <div class="question-list question-list-grid" style="max-width: 850px; margin: 20px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <!-- Bahagian A: Isi Tempat Kosong -->
+                <div class="content-section" style="border-color: #3498db; background: #f4f9ff; margin: 0;">
+                    <h4 style="text-align: left; margin-top: 0; margin-bottom: 15px; color: #3498db;">Bahagian A: Isi Tempat Kosong</h4>
+                    <div class="question-item fill-in-blank">
+                        <span class="question-number" style="background: #3498db;">1</span> Ravi pergi ke <strong>Taman</strong> <input type="text" id="q5_1_fill"> pada hujung minggu. <span class="feedback-icon" id="feedback-q5_1"></span>
+                    </div>
+                    <div class="question-item fill-in-blank">
+                        <span class="question-number" style="background: #3498db;">2</span> Selain rama-rama, Ravi juga nampak bunga <input type="text" id="q5_2_fill"> yang pelik. <span class="feedback-icon" id="feedback-q5_2"></span>
+                    </div>
+                    <div class="question-item fill-in-blank">
+                        <span class="question-number" style="background: #3498db;">3</span> Siti melawat galeri seni pada hari <input type="text" id="q5_3_fill">. <span class="feedback-icon" id="feedback-q5_3"></span>
+                    </div>
+                    <div class="question-item fill-in-blank">
+                        <span class="question-number" style="background: #3498db;">4</span> Siti makan <input type="text" id="q5_4_fill"> yang sedap di kafe galeri. <span class="feedback-icon" id="feedback-q5_4"></span>
+                    </div>
+                    <div class="question-item fill-in-blank">
+                        <span class="question-number" style="background: #3498db;">5</span> Mereka bercadang untuk berkelah dan main <input type="text" id="q5_5_fill"> di Taman Tasik. <span class="feedback-icon" id="feedback-q5_5"></span>
+                    </div>
+                </div>
+
+                <!-- Bahagian B: Aneka Pilihan -->
+                <div class="content-section" style="border-color: #27ae60; background: #f4fffA; margin: 0;">
+                    <h4 style="text-align: left; margin-top: 0; margin-bottom: 15px; color: #27ae60;">Bahagian B: Aneka Pilihan</h4>
+                    <div class="question-item mcq-option" id="q5_6_item">
+                        <span class="question-number" style="background: #27ae60;">6</span> Apakah perasaan Ravi di taman? <span class="feedback-icon" id="feedback-q5_6"></span>
+                        <div style="margin-top: 5px;"><label><input type="radio" name="q5_6" value="A"> A. Bosan</label> <label><input type="radio" name="q5_6" value="B"> B. Teruja dan Tenang</label> <label><input type="radio" name="q5_6" value="C"> C. Takut</label></div>
+                    </div>
+                    <div class="question-item mcq-option" id="q5_7_item">
+                        <span class="question-number" style="background: #27ae60;">7</span> Apakah jenis pameran yang Siti lawati? <span class="feedback-icon" id="feedback-q5_7"></span>
+                        <div style="margin-top: 5px;"><label><input type="radio" name="q5_7" value="A"> A. Seni Tradisional</label> <label><input type="radio" name="q5_7" value="B"> B. Seni Kontemporari</label> <label><input type="radio" name="q5_7" value="C"> C. Pameran Sejarah</label></div>
+                    </div>
+                    <div class="question-item mcq-option" id="q5_8_item">
+                        <span class="question-number" style="background: #27ae60;">8</span> Siapakah yang pergi ke Taman Rama-Rama bersama Ravi? <span class="feedback-icon" id="feedback-q5_8"></span>
+                        <div style="margin-top: 5px;"><label><input type="radio" name="q5_8" value="A"> A. Keluarganya</label> <label><input type="radio" name="q5_8" value="B"> B. Seorang diri</label> <label><input type="radio" name="q5_8" value="C"> C. Siti</label></div>
+                    </div>
+                    <div class="question-item mcq-option" id="q5_9_item">
+                        <span class="question-number" style="background: #27ae60;">9</span> Apakah yang Ravi cadangkan untuk dilakukan di Taman Tasik? <span class="feedback-icon" id="feedback-q5_9"></span>
+                        <div style="margin-top: 5px;"><label><input type="radio" name="q5_9" value="A"> A. Berjoging</label> <label><input type="radio" name="q5_9" value="B"> B. Berkelah dan main badminton</label> <label><input type="radio" name="q5_9" value="C"> C. Melawat galeri</label></div>
+                    </div>
+                    <div class="question-item mcq-option" id="q5_10_item">
+                        <span class="question-number" style="background: #27ae60;">10</span> Bilakah mereka merancang untuk keluar bersama? <span class="feedback-icon" id="feedback-q5_10"></span>
+                        <div style="margin-top: 5px;"><label><input type="radio" name="q5_10" value="A"> A. Hujung minggu ini</label> <label><input type="radio" name="q5_10" value="B"> B. Esok</label> <label><input type="radio" name="q5_10" value="C"> C. Hujung minggu depan</label></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-btn check-btn" id="check-slide5-btn" style="margin: 20px auto; display: block;">✔️ Semak Jawapan Slaid 5</button>
+      
+        </div>
+
+        <!-- Slide 6: Discussion -->
+        <div class="slide">
+             <!-- ... kandungan Slaid 6 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 60%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 6 / Slide 6
+                </div>
+                <h2 class="slide-title">Perbincangan / Discussion</h2>
+            </div>
+            <div class="content-section">
+                <div style="font-size: 3rem; margin: 20px 0;">
+                    🤔💭
+                </div>
+                <div class="bilingual-text">
+                    <div class="text-bm" style="font-size: 1.4rem; font-weight: 600;">
+                        "Apakah perbezaan dan persamaan antara dua pelajar ini?"
+                    </div>
+                    <div class="text-en" style="font-size: 1.2rem;">
+                        "What are the differences and similarities between these two students?"
+                    </div>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;" class="question-list-grid">
+                <div class="content-section" style="background: #ffe6e6; border-color: #e74c3c; margin: 0;">
+                    <h4 style="color: #e74c3c; margin-top: 0;">🔄 Perbezaan / Differences</h4>
+                    <ul style="text-align: left; padding-left: 20px; list-style-position: inside;">
+                        <li>Makanan tradisional berbeza</li>
+                        <li>Perayaan yang disambut</li>
+                        <li>Asal daerah (satu dari Johor)</li>
+                        <li>Bahasa keluarga (mungkin berbeza)</li>
+                    </ul>
+                </div>
+                <div class="content-section" style="background: #e6ffe6; border-color: #27ae60; margin: 0;">
+                    <h4 style="color: #27ae60; margin-top: 0;">🤝 Persamaan / Similarities</h4>
+                    <ul style="text-align: left; padding-left: 20px; list-style-position: inside;">
+                        <li>Kedua-duanya pelajar Malaysia</li>
+                        <li>Menghargai tradisi keluarga</li>
+                        <li>Suka berkongsi budaya</li>
+                        <li>Bangga dengan warisan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="teacher-note">
+                Galakkan pelajar berkongsi pengalaman peribadi mereka tentang budaya keluarga.
+            </div>
+            <div class="tts-controls">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="6"> 🔊 Baca Slaid </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 7: Comprehension Questions (DIKEKALKAN SEBAGAI PERBINCANGAN) -->
+        <div class="slide">
+             <!-- ... kandungan Slaid 7 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 70%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 7 / Slide 7
+                </div>
+                <h2 class="slide-title">Soalan Pemahaman Lisan / Oral Comprehension Questions</h2>
+            </div>
+            <div class="teacher-note">
+                Tanya soalan-soalan ini secara lisan. Ini adalah untuk perbincangan, bukan kuiz bertulis.
+            </div>
+            <div class="question-list">
+                <div class="question-item"><span class="question-number">1</span> <strong>BM:</strong> Siapa yang bercakap tentang keluarga dari Johor? <br><strong>EN:</strong> Who spoke about family from Johor?
+                </div>
+                <div class="question-item"><span class="question-number">2</span> <strong>BM:</strong> Apa makanan kegemaran yang disebut oleh Mei Ling? <br><strong>EN:</strong> What favorite food was mentioned by Mei Ling?
+                </div>
+                <div class="question-item"><span class="question-number">3</span> <strong>BM:</strong> Apakah dua jenis inti kuih bulan yang disebut oleh Ali? <br><strong>EN:</strong> What are the two types of mooncake fillings Ali mentioned?
+                </div>
+                <div class="question-item"><span class="question-number">4</span> <strong>BM:</strong> Mengapa mereka bangga dengan budaya masing-masing? <br><strong>EN:</strong> Why are they proud of their respective cultures?
+                </div>
+            </div>
+            <div class="tts-controls">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="7"> 🔊 Baca Soalan </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 8: Reflection -->
+        <div class="slide">
+             <!-- ... kandungan Slaid 8 tidak berubah ... -->
+             <div class="progress-container">
+                <div class="progress-bar" style="width: 80%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 8 / Slide 8
+                </div>
+                <h2 class="slide-title">Refleksi / Reflection</h2>
+            </div>
+            <div class="reflection-box">
+                <div style="font-size: 3rem; margin-bottom: 20px;">
+                    🌟💖
+                </div>
+                <div class="bilingual-text">
+                    <div class="text-bm" style="font-size: 1.4rem; font-weight: 600;">
+                        Nilai yang Dipelajari: Menghargai Budaya Lain
+                    </div>
+                    <div class="text-en" style="font-size: 1.2rem;">
+                        Values Learned: Appreciating Other Cultures
+                    </div>
+                </div>
+            </div>
+            <div class="values-list">
+                <div class="value-item">
+                    🤝 Toleransi<br><em>Tolerance</em>
+                </div>
+                <div class="value-item">
+                    🌍 Pemahaman<br><em>Understanding</em>
+                </div>
+                <div class="value-item">
+                    ❤️ Penghargaan<br><em>Appreciation</em>
+                </div>
+                <div class="value-item">
+                    🤗 Penerimaan<br><em>Acceptance</em>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="bilingual-text">
+                    <div class="text-bm">
+                        "Dengan mendengar cerita orang lain, kita belajar untuk menghormati dan menghargai kepelbagaian budaya di Malaysia."
+                    </div>
+                    <div class="text-en">
+                        "By listening to others' stories, we learn to respect and appreciate cultural diversity in Malaysia."
+                    </div>
+                </div>
+            </div>
+            <div class="tts-controls">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="8"> 🔊 Baca Slaid </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 9: Quick Assessment (DIKEMAS KINI) -->
+        <div class="slide">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 90%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 9 / Slide 9
+                </div>
+                <h2 class="slide-title">Penilaian Ringkas / Quick Assessment</h2>
+            </div>
+             <div class="activity-box" style="background: #f39c12; margin-bottom: 20px;">
+                <div class="activity-title">
+                   🧠 Kuiz: Perbualan 1 (Semula)
+                </div>
+                <div class="activity-instruction">
+                   Berdasarkan audio Ali & Mei Ling (Perbualan 1), tandakan "Betul" atau "Salah".
+                    <br><em>Based on the Ali & Mei Ling audio (Conversation 1), mark "True" or "False".</em>
+                </div>
+            </div>
+           
+            <!-- Soalan Kuiz untuk Slaid 9 -->
+            <div class="question-list" style="margin-top: 20px; max-width: 800px;">
+                <div class="question-item mcq-option" id="q9_1_item">
+                    <span class="question-number" style="background: #f39c12;">1</span> Ali tidak pernah makan rendang. <span class="feedback-icon" id="feedback-q9_1"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q9_1" value="true"> Betul</label> <label><input type="radio" name="q9_1" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q9_2_item">
+                    <span class="question-number" style="background: #f39c12;">2</span> Keluarga Ali berasal dari Johor. <span class="feedback-icon" id="feedback-q9_2"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q9_2" value="true"> Betul</label> <label><input type="radio" name="q9_2" value="false"> Salah</label></div>
+                </div>
+                <div class="question-item mcq-option" id="q9_3_item">
+                    <span class="question-number" style="background: #f39c12;">3</span> Mei Ling akan berkongsi kuih bulan dengan Ali. <span class="feedback-icon" id="feedback-q9_3"></span>
+                    <div style="margin-top: 5px;"><label><input type="radio" name="q9_3" value="true"> Betul</label> <label><input type="radio" name="q9_3" value="false"> Salah</label></div>
+                </div>
+
+                <button class="nav-btn check-btn" id="check-slide9-btn" style="margin: 20px auto; display: block;">✔️ Semak Jawapan Slaid 9</button>
+            </div>
+            
+             <div class="tts-controls">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="9"> 🔊 Baca Soalan </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion (DIKEMAS KINI) -->
+        <div class="slide">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 100%"></div>
+            </div>
+            <div class="slide-header">
+                <div class="slide-number">
+                    Slaid 10 / Slide 10
+                </div>
+                <h2 class="slide-title">Kesimpulan / Conclusion</h2>
+            </div>
+            <div style="font-size: 4rem; margin: 20px 0;">
+                🎉👏
+            </div>
+            <div class="content-section">
+                <div class="bilingual-text">
+                    <div class="text-bm">
+                        Syabas! Anda telah belajar untuk mendengar secara aktif dan menghargai perbezaan budaya.
+                    </div>
+                    <div class="text-en">
+                        Well done! You have learned to listen actively and appreciate cultural differences.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bahagian Skor Baharu -->
+            <button class="nav-btn score-btn" id="show-score-btn" style="margin: 20px auto; display: block; padding: 15px 30px; font-size: 1.1rem;">🏆 Papar Skor Akhir Saya</button>
+            
+            <!-- Kotak Skor (Sembunyi) -->
+            <div id="score-container">
+                <h3>Skor Keseluruhan Anda</h3>
+                <div id="score-display">0 / 18</div>
+                <p id="score-feedback">Bagus! Sila semak ringkasan jawapan anda di bawah.</p>
+            </div>
+            
+            <!-- Ringkasan Jawapan (Sembunyi) -->
+            <div id="answer-summary-container">
+                <h3>Ringkasan Laporan Jawapan Anda</h3>
+                <!-- Jawapan Slaid 4 akan diisi di sini -->
+                <h4 id="summary-s4-title" style="display:none;">Kuiz Slaid 4 (Ali & Mei Ling)</h4>
+                <div id="summary-s4-list"></div>
+                
+                <!-- Jawapan Slaid 5 akan diisi di sini -->
+                <h4 id="summary-s5-title" style="display:none;">Kuiz Slaid 5 (Ravi & Siti)</h4>
+                <div id="summary-s5-list"></div>
+                
+                <!-- Jawapan Slaid 9 akan diisi di sini -->
+                <h4 id="summary-s9-title" style="display:none;">Kuiz Slaid 9 (Penilaian)</h4>
+                <div id="summary-s9-list"></div>
+            </div>
+            
+            <!-- Kawalan Penghantaran (Sembunyi) -->
+            <div id="submission-controls">
+                <p>Sila salin laporan anda dan hantar ke guru anda melalui pautan Google Form di bawah.</p>
+                <div class="submission-btn-group">
+                    <button class="nav-btn copy-btn" id="copy-summary-btn">📋 Salin Laporan untuk Dihantar</button>
+                    <a href="#" id="gform-link" class="gform-link" target="_blank">➡️ Klik Sini untuk Hantar (Google Form)</a>
+                </div>
+                <div id="copy-feedback">Laporan disalin ke clipboard!</div>
+            </div>
+
+            <div class="tts-controls" style="margin-top: 30px;">
+                <button class="tts-btn" data-speak="slide" data-lang="bm" data-slide="10"> 🔊 Baca Slaid </button>
+                <button class="tts-btn" data-speak="stop" style="background: #34495e;"> ⏹️ Berhenti </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn">⬅️ Slaid Seterusnya</button>
+        <div class="slide-counter" id="slide-counter">1 / 10</div>
+        <button class="nav-btn" id="next-btn">Slaid Seterusnya ➡️</button>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // --- Pembolehubah Global ---
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const slideCounter = document.getElementById('slide-counter');
+    const progressBar = document.querySelectorAll('.progress-bar');
+    let currentSlide = 0;
+    
+    // --- Pembolehubah Skor ---
+    let totalScore = 0;
+    const maxScore = 18; // 5 (Slaid 4) + 10 (Slaid 5) + 3 (Slaid 9)
+    let slide4Score = 0;
+    let slide5Score = 0;
+    let slide9Score = 0;
+    let slide4Checked = false;
+    let slide5Checked = false;
+    let slide9Checked = false;
+    
+    // --- Pembolehubah Audio ---
+    let audioContext;
+    let currentPlayingSource = null;
+    const ttsStatus = document.getElementById('tts-status');
+    const ttsIcon = document.getElementById('tts-icon');
+    const ttsText = document.getElementById('tts-text');
+
+    // --- Pangkalan Data Jawapan (Untuk Ringkasan) ---
+    // Menyimpan jawapan pengguna untuk dipaparkan di Slaid 10
+    let userAnswers = {
+        s4: {},
+        s5: {},
+        s9: {}
+    };
+    
+    // --- PAUTAN GOOGLE FORM ANDA (PENTING!) ---
+    // GANTIKAN "#" DENGAN PAUTAN GOOGLE FORM ANDA YANG SEBENAR
+    const googleFormLink = "https://forms.gle/NCLFCWvmusc9bQbB9";
+    // ------------------------------------------
+
+
+    // === FUNGSI TERAS ===
+
+    // --- 1. Navigasi Slaid ---
+    
+    function showSlide(index) {
+        // Sembunyikan semua slaid
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            // Tetapkan semula tatalan (scroll) ke atas
+            slide.scrollTop = 0;
+        });
+
+        // Tunjukkan slaid semasa
+        if (slides[index]) {
+            slides[index].classList.add('active');
+            currentSlide = index;
+            updateNavigation();
+        }
+    }
+
+    function updateNavigation() {
+        // Kemas kini kaunter
+        if (slideCounter) {
+            slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+        // Kemas kini bar progres
+        if (progressBar[currentSlide]) {
+            progressBar[currentSlide].style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+        }
+        // Dayakan/Nyahdaya butang
+        if (prevBtn) {
+            prevBtn.disabled = (currentSlide === 0);
+        }
+        if (nextBtn) {
+            nextBtn.disabled = (currentSlide === slides.length - 1);
+        }
+    }
+
+    function changeSlide(direction) {
+        stopSpeech(); // Hentikan audio apabila tukar slaid
+        const newIndex = currentSlide + direction;
+        if (newIndex >= 0 && newIndex < slides.length) {
+            showSlide(newIndex);
+        }
+    }
+
+    // --- 2. Pengendali Audio (AudioContext) ---
+    
+    function initAudioContext() {
+        if (!audioContext) {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.error("Web Audio API is not supported in this browser", e);
+                showTTSStatus("Audio tidak disokong.", "error", 4000);
+            }
+        }
+        // Resume konteks jika ia digantung (polisi autoplay)
+        if (audioContext && audioContext.state === 'suspended') {
+            audioContext.resume();
+        }
+    }
+
+    function playAudio(clipId, onEndedCallback) {
+        initAudioContext(); // Pastikan audio konteks sedia
+        stopSpeech(); // Hentikan apa-apa yang sedang dimain
+
+        // Bina laluan (path) ke fail audio
+        // Anda MESTI letak fail audio dalam folder "audio/"
+        const audioSrc = `audio/${clipId}.wav`; 
+        
+        showTTSStatus("Memuatkan audio...", "generating");
+
+        fetch(audioSrc)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Fail audio tidak dijumpai: ${audioSrc}`);
+                }
+                return response.arrayBuffer();
+            })
+            .then(arrayBuffer => audioContext.decodeAudioData(arrayBuffer))
+            .then(audioBuffer => {
+                const source = audioContext.createBufferSource();
+                source.buffer = audioBuffer;
+                source.connect(audioContext.destination);
+                
+                source.onended = () => {
+                    showTTSStatus("Selesai.", "speaking", 1000);
+                    currentPlayingSource = null;
+                    if (onEndedCallback) {
+                        onEndedCallback();
+                    }
+                };
+                
+                source.start(0);
+                currentPlayingSource = source;
+                showTTSStatus("Sedang bermain...", "speaking");
+            })
+            .catch(err => {
+                console.error("Ralat memainkan audio:", err);
+                showTTSStatus(`Ralat: ${err.message}`, "error", 5000);
+                if (onEndedCallback) { // Pastikan wave berhenti walaupun ralat
+                    onEndedCallback();
+                }
+            });
+    }
+    
+    function stopSpeech() {
+        if (currentPlayingSource) {
+            currentPlayingSource.stop();
+            currentPlayingSource = null;
+        }
+        // Sembunyikan semua wave
+        document.querySelectorAll('.audio-wave').forEach(w => w.style.display = 'none');
+        // Sembunyikan status TTS
+        if (ttsStatus) {
+            ttsStatus.classList.remove('show');
+        }
+    }
+
+    function showTTSStatus(message, type = "speaking", duration = 0) {
+        if (!ttsStatus || !ttsIcon || !ttsText) return;
+
+        // Tetapkan teks dan ikon
+        ttsText.textContent = message;
+        if (type === "speaking") {
+            ttsIcon.textContent = "🔊";
+        } else if (type === "generating") {
+            ttsIcon.textContent = "⏳";
+        } else if (type === "error") {
+            ttsIcon.textContent = "❌";
+        }
+        
+        // Tetapkan kelas untuk warna
+        ttsStatus.className = 'tts-status'; // Reset
+        ttsStatus.classList.add(type);
+        ttsStatus.classList.add('show');
+
+        // Sembunyikan automatik jika ada durasi
+        if (duration > 0) {
+            setTimeout(() => {
+                ttsStatus.classList.remove('show');
+            }, duration);
+        }
+    }
+
+    // --- 3. Pengendali Teks Slaid (Untuk Audio) ---
+
+    function getSlideText(slideNumber, lang) {
+        // Fungsi ini mengumpul semua teks yang boleh dibaca untuk slaid tertentu
+        const slide = slides[slideNumber - 1];
+        if (!slide) return "";
+
+        let texts = [];
+        const langClass = (lang === 'bm') ? '.text-bm' : '.text-en';
+        
+        // Ambil Tajuk
+        const title = slide.querySelector('.slide-title');
+        const subtitle = slide.querySelector(lang === 'bm' ? '.slide-subtitle' : '#main-title-en'); // Logik khas untuk Slaid 1
+        if (title) texts.push(title.textContent);
+        if (subtitle && slideNumber === 1) texts.push(subtitle.textContent);
+        else if (subtitle && lang === 'en') texts.push(subtitle.textContent);
+
+        // Ambil Teks Dwi-bahasa
+        slide.querySelectorAll(langClass).forEach(el => {
+            texts.push(el.textContent);
+        });
+        
+        // Logik Khas untuk Slaid (Soalan, Arahan)
+        if (slideNumber === 2) {
+             texts.push(lang === 'bm' ? "Persediaan: Sediakan buku nota dan pensil untuk mencatat maklumat penting." : "Preparation: Prepare your notebook and pencil to note important information.");
+        }
+        if (slideNumber === 4) {
+             texts.push(lang === 'bm' ? "Arahan: Dengar perbualan. Kemudian, tandakan 'Betul' atau 'Salah' untuk 5 soalan ini." : "Instructions: Listen to the conversation. Then, mark 'True' or 'False' for these 5 questions.");
+             texts.push(lang === 'bm' ? "1. Ibu Mei Ling memasak rendang untuk sambutan Hari Raya." : "1. Mei Ling's mother cooks rendang for the Hari Raya celebration.");
+             texts.push(lang === 'bm' ? "2. Ali akan menyambut perayaan Tahun Baru Cina tidak lama lagi." : "2. Ali will celebrate Chinese New Year soon.");
+             texts.push(lang === 'bm' ? "3. Nenek Ali yang membuat kuih bulan untuk Perayaan Kuih Bulan." : "3. Ali's grandmother makes mooncakes for the Mid-Autumn Festival.");
+             texts.push(lang === 'bm' ? "4. Inti kuih bulan kegemaran Ali ialah pandan." : "4. Ali's favorite mooncake filling is pandan.");
+             texts.push(lang === 'bm' ? "5. Mei Ling menjemput Ali untuk datang beraya di rumahnya." : "5. Mei Ling invites Ali to her house for the celebration.");
+        }
+        if (slideNumber === 5) {
+             texts.push(lang === 'bm' ? "Arahan: Dengar perbualan antara Ravi dan Siti, kemudian jawab 10 soalan." : "Instructions: Listen to the conversation between Ravi and Siti, then answer the 10 questions.");
+             texts.push(lang === 'bm' ? "Bahagian A: Isi Tempat Kosong." : "Part A: Fill in the Blanks.");
+             texts.push(lang === 'bm' ? "1. Ravi pergi ke Taman ________ pada hujung minggu." : "1. Ravi went to the ________ Park on the weekend.");
+             texts.push(lang === 'bm' ? "2. Selain rama-rama, Ravi juga nampak bunga ________ yang pelik." : "2. Besides butterflies, Ravi also saw strange ________ flowers.");
+             texts.push(lang === 'bm' ? "3. Siti melawat galeri seni pada hari ________." : "3. Siti visited the art gallery on ________.");
+             texts.push(lang === 'bm' ? "4. Siti makan ________ yang sedap di kafe galeri." : "4. Siti ate delicious ________ at the gallery cafe.");
+             texts.push(lang === 'bm' ? "5. Mereka bercadang untuk berkelah dan main ________ di Taman Tasik." : "5. They plan to picnic and play ________ at the Lake Garden.");
+             texts.push(lang === 'bm' ? "Bahagian B: Aneka Pilihan." : "Part B: Multiple Choice.");
+             texts.push(lang === 'bm' ? "6. Apakah perasaan Ravi di taman? A. Bosan, B. Teruja dan Tenang, C. Takut" : "6. How did Ravi feel at the park? A. Bored, B. Excited and Calm, C. Scared");
+             texts.push(lang === 'bm' ? "7. Apakah jenis pameran yang Siti lawati? A. Seni Tradisional, B. Seni Kontemporari, C. Pameran Sejarah" : "7. What kind of exhibition did Siti visit? A. Traditional Art, B. Contemporary Art, C. History Exhibition");
+             texts.push(lang === 'bm' ? "8. Siapakah yang pergi ke Taman Rama-Rama bersama Ravi? A. Keluarganya, B. Seorang diri, C. Siti" : "8. Who went to the Butterfly Park with Ravi? A. His family, B. Alone, C. Siti");
+             texts.push(lang === 'bm' ? "9. Apakah yang Ravi cadangkan untuk dilakukan di Taman Tasik? A. Berjoging, B. Berkelah dan main badminton, C. Melawat galeri" : "9. What did Ravi suggest doing at the Lake Garden? A. Jogging, B. Picnic and play badminton, C. Visit a gallery");
+             texts.push(lang === 'bm' ? "10. Bilakah mereka merancang untuk keluar bersama? A. Hujung minggu ini, B. Esok, C. Hujung minggu depan" : "10. When do they plan to go out together? A. This weekend, B. Tomorrow, C. Next weekend");
+        }
+        if (slideNumber === 7) {
+            texts.push(lang === 'bm' ? "Ini adalah untuk perbincangan. 1. Siapa yang bercakap tentang keluarga dari Johor?" : "This is for discussion. 1. Who spoke about family from Johor?");
+            texts.push(lang === 'bm' ? "2. Apa makanan kegemaran yang disebut oleh Mei Ling?" : "2. What favorite food was mentioned by Mei Ling?");
+            texts.push(lang === 'bm' ? "3. Apakah dua jenis inti kuih bulan yang disebut oleh Ali?" : "3. What are the two types of mooncake fillings Ali mentioned?");
+            texts.push(lang === 'bm' ? "4. Mengapa mereka bangga dengan budaya masing-masing?" : "4. Why are they proud of their respective cultures?");
+        }
+         if (slideNumber === 9) {
+            texts.push(lang === 'bm' ? "Arahan: Berdasarkan audio Ali & Mei Ling, tandakan 'Betul' atau 'Salah'." : "Instructions: Based on the Ali & Mei Ling audio, mark 'True' or 'False'.");
+            texts.push(lang === 'bm' ? "1. Ali tidak pernah makan rendang." : "1. Ali has never eaten rendang.");
+            texts.push(lang === 'bm' ? "2. Keluarga Ali berasal dari Johor." : "2. Ali's family is from Johor.");
+            texts.push(lang === 'bm' ? "3. Mei Ling akan berkongsi kuih bulan dengan Ali." : "3. Mei Ling will share her mooncake with Ali.");
+        }
+        if (slideNumber === 10) {
+            texts.push(lang === 'bm' ? "Syabas! Anda telah belajar untuk mendengar secara aktif dan menghargai perbezaan budaya." : "Well done! You have learned to listen actively and appreciate cultural differences.");
+        }
+
+
+        // Bersihkan dan gabung
+        return texts.map(t => t.trim().replace(/\s+/g, ' ')).join('. ');
+    }
+    
+    // --- 4. Logik Kuiz & Skor ---
+    
+    // Fungsi pembantu untuk memaparkan maklum balas
+    function showFeedback(elementId, isCorrect) {
+        const el = document.getElementById(elementId);
+        if (el) { // Pemeriksaan Null
+            el.textContent = isCorrect ? '✔️' : '❌';
+            el.className = isCorrect ? 'feedback-icon correct' : 'feedback-icon incorrect';
+        }
+    }
+    
+    function showRadioFeedback(elementId, isCorrect) {
+        const el = document.getElementById(elementId);
+        if (el) { // Pemeriksaan Null
+            el.textContent = isCorrect ? '✔️' : '❌';
+            el.className = isCorrect ? 'feedback-icon-radio correct' : 'feedback-icon-radio incorrect';
+        }
+    }
+    
+    function showFillInFeedback(elementId, isCorrect) {
+         const el = document.getElementById(elementId);
+         if (el) { // Pemeriksaan Null
+            el.className = isCorrect ? 'correct' : 'incorrect';
+         }
+    }
+
+    // Fungsi pembantu untuk memformat jawapan
+    function formatAnswer(val) {
+        if (val === null || val === undefined) return "";
+        return val.toString().trim().toLowerCase();
+    }
+    
+    // Fungsi pembantu untuk mendapat nilai radio
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : null;
+    }
+
+    // Fungsi Semak Slaid 4
+    function checkSlide4() {
+        if (slide4Checked) return; // Jangan semak dua kali
+        
+        slide4Score = 0;
+        const answers = {
+            q1: 'true',  // Ibu Mei Ling masak rendang... (Betul)
+            q2: 'false', // Ali akan sambut... (Salah, dia sambut Kuih Bulan)
+            q3: 'true',  // Nenek Ali buat kuih bulan... (Betul)
+            q4: 'false', // Inti kegemaran Ali ialah pandan. (Salah, dia suka kacang merah)
+            q5: 'true'   // Mei Ling jemput Ali... (Betul)
+        };
+        
+        // Semak 5 soalan
+        for (let i = 1; i <= 5; i++) {
+            const questionId = `q4_${i}`;
+            const userAnswer = getRadioValue(questionId);
+            const isCorrect = (userAnswer === answers[`q${i}`]);
+            
+            if (isCorrect) {
+                slide4Score++;
+            }
+            showRadioFeedback(`feedback-${questionId}`, isCorrect);
+            userAnswers.s4[questionId] = {
+                question: document.getElementById(`${questionId}_item`).innerText.split('\n')[0],
+                answer: userAnswer ? (userAnswer === 'true' ? 'Betul' : 'Salah') : 'Tiada Jawapan',
+                correct: answers[`q${i}`] === 'true' ? 'Betul' : 'Salah',
+                isCorrect: isCorrect
+            };
+        }
+        
+        slide4Checked = true;
+        document.getElementById('check-slide4-btn').disabled = true;
+        document.getElementById('check-slide4-btn').textContent = `✔️ Disemak (${slide4Score}/5)`;
+        updateTotalScore();
+    }
+
+    // Fungsi Semak Slaid 5
+    function checkSlide5() {
+        if (slide5Checked) return;
+        
+        slide5Score = 0;
+        
+        // Jawapan Bahagian A (Isi Tempat Kosong)
+        const fillAnswers = {
+            q1: 'rama-rama',
+            q2: 'orkid',
+            q3: 'sabtu',
+            q4: 'kek coklat',
+            q5: 'badminton'
+        };
+        
+        for (let i = 1; i <= 5; i++) {
+            const questionId = `q5_${i}_fill`;
+            const inputEl = document.getElementById(questionId);
+            const userAnswer = formatAnswer(inputEl.value);
+            const isCorrect = (userAnswer === fillAnswers[`q${i}`]);
+            
+            if (isCorrect) {
+                slide5Score++;
+            }
+            showFillInFeedback(questionId, isCorrect);
+            showFeedback(`feedback-q5_${i}`, isCorrect);
+            userAnswers.s5[`q${i}`] = {
+                question: inputEl.parentElement.innerText.split('\n')[0].replace('___', `[${fillAnswers[`q${i}`]}]`),
+                answer: inputEl.value || 'Tiada Jawapan',
+                isCorrect: isCorrect
+            };
+        }
+        
+        // Jawapan Bahagian B (Aneka Pilihan)
+        const mcqAnswers = {
+            q6: 'B',  // Perasaan Ravi (Teruja dan Tenang)
+            q7: 'B',  // Jenis pameran (Seni Kontemporari)
+            q8: 'A',  // Siapa bersama Ravi (Keluarganya)
+            q9: 'B',  // Cadangan (Berkelah dan main badminton)
+            q10: 'C' // Bila (Hujung minggu depan)
+        };
+
+        for (let i = 6; i <= 10; i++) {
+            const questionId = `q5_${i}`;
+            const userAnswer = getRadioValue(questionId);
+            const isCorrect = (userAnswer === mcqAnswers[`q${i}`]);
+            
+            if (isCorrect) {
+                slide5Score++;
+            }
+            showRadioFeedback(`feedback-${questionId}`, isCorrect);
+            
+            const questionText = document.getElementById(`${questionId}_item`).innerText.split('\n')[0];
+            const choices = Array.from(document.querySelectorAll(`input[name="${questionId}"]`)).map(r => r.parentElement.innerText);
+            const correctChoice = choices.find(c => c.startsWith(mcqAnswers[`q${i}`]));
+            
+            userAnswers.s5[`q${i}`] = {
+                question: questionText,
+                answer: userAnswer ? choices.find(c => c.startsWith(userAnswer)) : 'Tiada Jawapan',
+                correct: correctChoice,
+                isCorrect: isCorrect
+            };
+        }
+        
+        slide5Checked = true;
+        document.getElementById('check-slide5-btn').disabled = true;
+        document.getElementById('check-slide5-btn').textContent = `✔️ Disemak (${slide5Score}/10)`;
+        updateTotalScore();
+    }
+    
+    // Fungsi Semak Slaid 9
+    function checkSlide9() {
+        if (slide9Checked) return;
+        
+        slide9Score = 0;
+        const answers = {
+            q1: 'false', // Ali tidak pernah makan rendang. (Salah, dia pernah)
+            q2: 'true',  // Keluarga Ali dari Johor. (Betul)
+            q3: 'false'  // Mei Ling akan kongsi... (Salah, Ali yang akan kongsi)
+        };
+        
+        for (let i = 1; i <= 3; i++) {
+            const questionId = `q9_${i}`;
+            const userAnswer = getRadioValue(questionId);
+            const isCorrect = (userAnswer === answers[`q${i}`]);
+            
+            if (isCorrect) {
+                slide9Score++;
+            }
+            showRadioFeedback(`feedback-${questionId}`, isCorrect);
+            userAnswers.s9[questionId] = {
+                question: document.getElementById(`${questionId}_item`).innerText.split('\n')[0],
+                answer: userAnswer ? (userAnswer === 'true' ? 'Betul' : 'Salah') : 'Tiada Jawapan',
+                correct: answers[`q${i}`] === 'true' ? 'Betul' : 'Salah',
+                isCorrect: isCorrect
+            };
+        }
+        
+        slide9Checked = true;
+        document.getElementById('check-slide9-btn').disabled = true;
+        document.getElementById('check-slide9-btn').textContent = `✔️ Disemak (${slide9Score}/3)`;
+        updateTotalScore();
+    }
+    
+    // Fungsi Kemas Kini Skor Akhir
+    function updateTotalScore() {
+        totalScore = slide4Score + slide5Score + slide9Score;
+        // Kemas kini paparan skor jika ia sedang ditunjukkan
+        const scoreDisplay = document.getElementById('score-display');
+        if (scoreDisplay) {
+            scoreDisplay.textContent = `${totalScore} / ${maxScore}`;
+        }
+    }
+    
+    // Fungsi Papar Skor Akhir (Slaid 10)
+    function showFinalScore() {
+        updateTotalScore();
+        
+        document.getElementById('score-container').style.display = 'block';
+        document.getElementById('score-display').textContent = `${totalScore} / ${maxScore}`;
+        
+        const feedback = document.getElementById('score-feedback');
+        if (totalScore === maxScore) {
+            feedback.textContent = "Sempurna! Kerja yang sangat cemerlang!";
+        } else if (totalScore >= 13) {
+            feedback.textContent = "Cemerlang! Pemahaman anda sangat baik.";
+        } else if (totalScore >= 9) {
+            feedback.textContent = "Bagus! Teruskan usaha anda.";
+        } else {
+            feedback.textContent = "Baik. Cuba lagi untuk tingkatkan kemahiran mendengar anda.";
+        }
+        
+        // Papar Ringkasan Jawapan
+        populateAnswerSummary();
+        document.getElementById('answer-summary-container').style.display = 'block';
+        
+        // Papar Bahagian Penghantaran
+        document.getElementById('submission-controls').style.display = 'block';
+    }
+    
+    // Fungsi Papar Ringkasan Jawapan (Slaid 10)
+    function populateAnswerSummary() {
+        const createItem = (data) => {
+            const item = document.createElement('div');
+            item.className = `summary-item ${data.isCorrect ? 'correct' : ''}`;
+            let answerText = data.answer;
+            let correctText = data.isCorrect ? '' : `<br><span class="answer-correct">Jawapan Betul: ${data.correct}</span>`;
+            
+            item.innerHTML = `
+                <strong>${data.question}</strong><br>
+                <span class="answer-given">Jawapan Anda: ${answerText}</span>
+                ${correctText}
+            `;
+            return item;
+        };
+
+        // Slaid 4
+        if (slide4Checked) {
+            document.getElementById('summary-s4-title').style.display = 'block';
+            const s4List = document.getElementById('summary-s4-list');
+            s4List.innerHTML = ''; // Kosongkan
+            Object.values(userAnswers.s4).forEach(data => s4List.appendChild(createItem(data)));
+        }
+        // Slaid 5
+        if (slide5Checked) {
+            document.getElementById('summary-s5-title').style.display = 'block';
+            const s5List = document.getElementById('summary-s5-list');
+            s5List.innerHTML = ''; // Kosongkan
+            Object.values(userAnswers.s5).forEach(data => s5List.appendChild(createItem(data)));
+        }
+        // Slaid 9
+        if (slide9Checked) {
+            document.getElementById('summary-s9-title').style.display = 'block';
+            const s9List = document.getElementById('summary-s9-list');
+            s9List.innerHTML = ''; // Kosongkan
+            Object.values(userAnswers.s9).forEach(data => s9List.appendChild(createItem(data)));
+        }
+    }
+    
+    // Fungsi Salin Laporan (Slaid 10)
+    function copySummaryToClipboard() {
+        let reportText = `LAPORAN JAWAPAN LATIHAN MENDENGAR\n`;
+        reportText += `SKOR AKHIR: ${totalScore} / ${maxScore}\n`;
+        reportText += `===================================\n\n`;
+
+        const createTextItem = (data, prefix) => {
+            let status = data.isCorrect ? 'BETUL' : 'SALAH';
+            let text = `${prefix}. [${status}] ${data.question}\n`;
+            text += `   Jawapan Anda: ${data.answer}\n`;
+            if (!data.isCorrect) {
+                text += `   Jawapan Betul: ${data.correct}\n`;
+            }
+            return text + '\n';
+        };
+
+        if (slide4Checked) {
+            reportText += "--- KUIZ SLAID 4 (Ali & Mei Ling) ---\n";
+            let i = 1;
+            for(const key in userAnswers.s4) {
+                 reportText += createTextItem(userAnswers.s4[key], `S4.Q${i++}`);
+            }
+        }
+        if (slide5Checked) {
+            reportText += "--- KUIZ SLAID 5 (Ravi & Siti) ---\n";
+             let i = 1;
+             for(const key in userAnswers.s5) {
+                 reportText += createTextItem(userAnswers.s5[key], `S5.Q${i++}`);
+            }
+        }
+        if (slide9Checked) {
+            reportText += "--- KUIZ SLAID 9 (Penilaian) ---\n";
+             let i = 1;
+             for(const key in userAnswers.s9) {
+                 reportText += createTextItem(userAnswers.s9[key], `S9.Q${i++}`);
+            }
+        }
+        
+        // Salin ke clipboard menggunakan 'execCommand' untuk keserasian
+        const textarea = document.createElement('textarea');
+        textarea.value = reportText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            const feedback = document.getElementById('copy-feedback');
+            feedback.style.display = 'block';
+            feedback.textContent = 'Laporan disalin ke clipboard!';
+            setTimeout(() => { feedback.style.display = 'none'; }, 3000);
+        } catch (err) {
+            console.error('Gagal menyalin laporan:', err);
+             const feedback = document.getElementById('copy-feedback');
+            feedback.style.display = 'block';
+            feedback.textContent = 'Gagal menyalin. Sila salin secara manual.';
+        }
+        document.body.removeChild(textarea);
+    }
+    
+    // --- 5. Logik Skrin Penuh (Fullscreen) ---
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.error(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+            });
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+
+
+    // === PENDAFTARAN ACARA (EVENT LISTENERS) ===
+
+    // Navigasi Butang
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => changeSlide(-1));
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => changeSlide(1));
+    }
+
+    // Navigasi Papan Kekunci
+    document.addEventListener('keydown', (e) => {
+        // PENTING: Jangan ganggu jika pengguna sedang menaip!
+        const activeElement = document.activeElement;
+        if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
+            return;
+        }
+
+        switch (e.key) {
+            case 'ArrowRight':
+                changeSlide(1);
+                break;
+            case 'ArrowLeft':
+                changeSlide(-1);
+                break;
+            case 'f':
+                toggleFullscreen();
+                break;
+        }
+    });
+
+    // Pendaftaran Butang Audio (Menggunakan delegasi acara)
+    document.body.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-speak]');
+        if (!target) return;
+        
+        initAudioContext(); // Mulakan audio pada klik pertama
+
+        const speakType = target.dataset.speak;
+        
+        switch(speakType) {
+            case 'stop':
+                stopSpeech();
+                break;
+            
+            case 'slide':
+                const lang = target.dataset.lang;
+                const slideNum = parseInt(target.dataset.slide, 10);
+                const text = getSlideText(slideNum, lang);
+                playAudio(`slide${slideNum}_${lang}`);
+                break;
+                
+            case 'vocab':
+                playAudio('vocab');
+                break;
+                
+            case 'conversation-ali-mei':
+                playAudio('conversation-ali-mei', () => {
+                    const wave = document.getElementById('wave1');
+                    if (wave) wave.style.display = 'none';
+                });
+                const wave1 = document.getElementById('wave1');
+                if (wave1) wave1.style.display = 'flex';
+                break;
+                
+            case 'conversation-ravi-siti':
+                 playAudio('conversation-ravi-siti', () => {
+                    const wave = document.getElementById('wave5');
+                    if (wave) wave.style.display = 'none';
+                });
+                const wave5 = document.getElementById('wave5');
+                if (wave5) wave5.style.display = 'flex';
+                break;
+        }
+    });
+    
+    // Pendaftaran Butang Kuiz
+    
+    // Slaid 4
+    const checkSlide4Btn = document.getElementById('check-slide4-btn');
+    if (checkSlide4Btn) {
+        checkSlide4Btn.addEventListener('click', checkSlide4);
+    }
+    
+    // Slaid 5
+    const checkSlide5Btn = document.getElementById('check-slide5-btn');
+    if (checkSlide5Btn) {
+        checkSlide5Btn.addEventListener('click', checkSlide5);
+    }
+    
+    // Slaid 9
+    const checkSlide9Btn = document.getElementById('check-slide9-btn');
+    if (checkSlide9Btn) {
+        checkSlide9Btn.addEventListener('click', checkSlide9);
+    }
+    
+    // Slaid 10
+    const showScoreBtn = document.getElementById('show-score-btn');
+    if (showScoreBtn) {
+        showScoreBtn.addEventListener('click', showFinalScore);
+    }
+    
+    const copySummaryBtn = document.getElementById('copy-summary-btn');
+    if (copySummaryBtn) {
+        copySummaryBtn.addEventListener('click', copySummaryToClipboard);
+    }
+    
+    // Tetapkan Pautan Google Form
+    const gformLink = document.getElementById('gform-link');
+    if (gformLink) {
+        gformLink.href = googleFormLink;
+    }
+
+    // === MULAKAN APLIKASI ===
+    showSlide(0); // Tunjukkan slaid pertama
+});
+</script>
+
+</body>
+</html>
